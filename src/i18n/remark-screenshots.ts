@@ -3,7 +3,7 @@ import { frenchTypography } from './typography';
 type MdNode = {
   type: string;
   url?: string;
-  alt?: string;
+  alt?: string | null;
   title?: string | null;
   value?: string;
   children?: MdNode[];
