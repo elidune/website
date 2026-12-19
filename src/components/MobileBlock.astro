@@ -1,0 +1,38 @@
+---
+import type { Locale } from '../i18n/locales';
+import { t, type MessageKey } from '../i18n/ui';
+import Screenshot from './Screenshot.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const shots: { name: 'catalogue' | 'record' | 'inventory' | 'opac-loans'; alt: MessageKey; caption: MessageKey }[] = [
+  { name: 'catalogue', alt: 'shot.catalogue.alt', caption: 'mobile.catalogue' },
+  { name: 'record', alt: 'shot.record.alt', caption: 'mobile.record' },
+  { name: 'inventory', alt: 'shot.inventory.alt', caption: 'mobile.inventory' },
+  { name: 'opac-loans', alt: 'shot.opac.alt', caption: 'mobile.opac' },
+];
+---
+
+<section id="mobile">
+  <div class="wrap">
+    <p class="kicker">{t(locale, 'mobile.kicker')}</p>
+    <h2>{t(locale, 'mobile.title')}</h2>
+    <p class="sub">{t(locale, 'mobile.sub')}</p>
+    <div class="phone-grid">
+      {
+        shots.map((shot) => (
+          <Screenshot
+            name={shot.name}
+            locale={locale}
+            alt={t(locale, shot.alt)}
+            caption={t(locale, shot.caption)}
+            layout="phone"
+          />
+        ))
+      }
+    </div>
+  </div>
+</section>

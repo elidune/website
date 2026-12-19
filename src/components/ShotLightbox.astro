@@ -60,6 +60,7 @@ const { locale } = Astro.props;
     const template = dialog.dataset.positionTemplate ?? '{current} / {total}';
     const viewDesktop = dialog.dataset.viewDesktop ?? 'Desktop';
     const viewMobile = dialog.dataset.viewMobile ?? 'Mobile';
+    const mobileQuery = window.matchMedia('(max-width: 600px)');
     const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
     let index = 0;
     let variant: 'desktop' | 'mobile' = 'desktop';
@@ -71,14 +72,22 @@ const { locale } = Astro.props;
     const linkFor = (figure: HTMLElement, view: 'desktop' | 'mobile') =>
       linksIn(figure).find((link) => link.dataset.variant === view) ?? linksIn(figure)[0];
 
-    const sourceFor = (link: HTMLAnchorElement) => {
-      const mobile = link.dataset.variant === 'mobile';
+    const defaultVariant = (link: HTMLAnchorElement): 'desktop' | 'mobile' => {
+      if (link.dataset.variant === 'mobile' || link.dataset.variant === 'desktop') return link.dataset.variant;
+      return mobileQuery.matches ? 'mobile' : 'desktop';
+    };
+
+    const sourceFor = (link: HTMLAnchorElement, view: 'desktop' | 'mobile' = defaultVariant(link)) => {
+      const mobile = view === 'mobile';
       const dark = darkQuery.matches;
       if (mobile && dark) return link.dataset.darkMobile ?? link.dataset.lightMobile ?? link.href;
       if (mobile) return link.dataset.lightMobile ?? link.href;
       if (dark) return link.dataset.dark ?? link.dataset.light ?? link.href;
       return link.dataset.light ?? link.href;
     };
+
+    const altFor = (link: HTMLAnchorElement, view: 'desktop' | 'mobile') =>
+      (view === 'mobile' ? link.dataset.altMobile : link.dataset.altDesktop) ?? link.dataset.alt ?? '';
 
     const syncViewButtons = () => {
       viewButtons.forEach((button) => {
@@ -93,11 +102,11 @@ const { locale } = Astro.props;
       const figure = figures[index];
       const link = linkFor(figure, variant);
       if (!link) return;
-      const src = sourceFor(link);
+      const src = sourceFor(link, variant);
       const text = link.dataset.caption ?? link.dataset.alt ?? '';
       const mobile = variant === 'mobile';
       image.src = src;
-      image.alt = link.dataset.alt ?? text;
+      image.alt = altFor(link, variant) || text;
       image.width = mobile ? 780 : 1440;
       image.height = mobile ? 1688 : 900;
       caption.textContent = text;
@@ -108,7 +117,7 @@ const { locale } = Astro.props;
       dialog.dataset.variant = variant;
       syncViewButtons();
       linksIn(figure).forEach((item) => {
-        item.href = sourceFor(item);
+        item.href = sourceFor(item, item.dataset.variant === 'mobile' || item.dataset.variant === 'desktop' ? item.dataset.variant : variant);
       });
     };
 
@@ -121,14 +130,14 @@ const { locale } = Astro.props;
 
     figures.forEach((figure, figureIndex) => {
       linksIn(figure).forEach((link) => {
-        const view = link.dataset.variant === 'mobile' ? 'mobile' : 'desktop';
+        const view = defaultVariant(link);
         link.setAttribute('aria-haspopup', 'dialog');
-        link.href = sourceFor(link);
+        link.href = sourceFor(link, view);
         link.addEventListener('click', (event) => {
           if (event.defaultPrevented || event.button !== 0) return;
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
           event.preventDefault();
-          open(figureIndex, view, link);
+          open(figureIndex, defaultVariant(link), link);
         });
       });
     });
@@ -190,6 +199,7 @@ const { locale } = Astro.props;
       });
       if (dialog.open) show(index, variant);
     };
+    mobileQuery.addEventListener('change', refresh);
     darkQuery.addEventListener('change', refresh);
 
     root.dataset.shotLightbox = 'ready';

@@ -59,7 +59,7 @@ Le contenu décrit le dépôt [elidune/elidune](https://github.com/elidune/elidu
 
 ### Captures d’écran
 
-Captures réelles, français et anglais, thème clair et sombre. Chaque écran montre la vue bureau et la vue mobile ensemble :
+Captures réelles, français et anglais, thème clair et sombre, bureau et mobile. L’accueil superpose la vue mobile du guichet sur la capture bureau ; les autres écrans restent adaptatifs :
 
 ```text
 public/screens/{fr,en}/{light,dark}/{desk,record,catalogue,holds,settings,opac-loans,deposits,acquisitions,weeding,inventory,patrons,transits}.webp
