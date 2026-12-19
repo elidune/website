@@ -1,3 +1,4 @@
+import { t } from './ui';
 import { frenchTypography } from './typography';
 
 type MdNode = {
@@ -34,21 +35,34 @@ function escapeAttr(value: string): string {
 
 function figure(locale: 'fr' | 'en', name: string, alt: string, caption: string): string {
   const text = locale === 'fr' ? frenchTypography : (value: string) => value;
-  const safeAlt = escapeAttr(text(alt));
   const safeCaption = escapeAttr(text(caption || alt));
+  const desktopAlt = escapeAttr(t(locale, 'shot.altDesktop', { alt: text(alt) }));
+  const mobileAlt = escapeAttr(t(locale, 'shot.altMobile', { alt: text(alt) }));
+  const openDesktop = escapeAttr(t(locale, 'shot.openDesktop', { alt: text(alt) }));
+  const openMobile = escapeAttr(t(locale, 'shot.openMobile', { alt: text(alt) }));
+  const desktopLabel = escapeAttr(t(locale, 'shot.desktop'));
+  const mobileLabel = escapeAttr(t(locale, 'shot.mobile'));
   const light = `/screens/${locale}/light/${name}.webp`;
   const dark = `/screens/${locale}/dark/${name}.webp`;
   const lightMobile = `/screens/${locale}/light/${name}-mobile.webp`;
   const darkMobile = `/screens/${locale}/dark/${name}-mobile.webp`;
-  return `<figure class="shot">
-<a class="shot-open" href="${light}" data-shot data-alt="${safeAlt}" data-caption="${safeCaption}" data-light="${light}" data-dark="${dark}" data-light-mobile="${lightMobile}" data-dark-mobile="${darkMobile}">
+  return `<figure class="shot" data-shot-group="${name}">
+<div class="shot-pair">
+<a class="shot-open shot-open-desktop" href="${light}" data-shot data-variant="desktop" data-alt="${desktopAlt}" data-caption="${safeCaption}" data-light="${light}" data-dark="${dark}" data-light-mobile="${lightMobile}" data-dark-mobile="${darkMobile}" aria-label="${openDesktop}">
+<span class="shot-device">${desktopLabel}</span>
 <picture>
-<source srcset="${darkMobile}" media="(max-width: 600px) and (prefers-color-scheme: dark)" type="image/webp" width="780" height="1688" />
-<source srcset="${lightMobile}" media="(max-width: 600px)" type="image/webp" width="780" height="1688" />
 <source srcset="${dark}" media="(prefers-color-scheme: dark)" type="image/webp" />
-<img src="${light}" alt="${safeAlt}" width="1440" height="900" loading="lazy" decoding="async" />
+<img src="${light}" alt="${desktopAlt}" width="1440" height="900" loading="lazy" decoding="async" />
 </picture>
 </a>
+<a class="shot-open shot-open-mobile" href="${lightMobile}" data-shot data-variant="mobile" data-alt="${mobileAlt}" data-caption="${safeCaption}" data-light="${light}" data-dark="${dark}" data-light-mobile="${lightMobile}" data-dark-mobile="${darkMobile}" aria-label="${openMobile}">
+<span class="shot-device">${mobileLabel}</span>
+<picture>
+<source srcset="${darkMobile}" media="(prefers-color-scheme: dark)" type="image/webp" />
+<img src="${lightMobile}" alt="${mobileAlt}" width="780" height="1688" loading="lazy" decoding="async" />
+</picture>
+</a>
+</div>
 <figcaption>${safeCaption}</figcaption>
 </figure>`;
 }

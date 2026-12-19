@@ -1,5 +1,6 @@
 ---
 import type { Locale } from '../i18n/locales';
+import { t } from '../i18n/ui';
 
 interface Props {
   name:
@@ -26,25 +27,70 @@ const light = `/screens/${locale}/light/${name}.webp`;
 const dark = `/screens/${locale}/dark/${name}.webp`;
 const lightMobile = `/screens/${locale}/light/${name}-mobile.webp`;
 const darkMobile = `/screens/${locale}/dark/${name}-mobile.webp`;
-const mobile = '(max-width: 600px)';
+const desktopAlt = t(locale, 'shot.altDesktop', { alt });
+const mobileAlt = t(locale, 'shot.altMobile', { alt });
+const openDesktop = t(locale, 'shot.openDesktop', { alt });
+const openMobile = t(locale, 'shot.openMobile', { alt });
+const loading = priority ? 'eager' : 'lazy';
+const fetchpriority = priority ? 'high' : 'auto';
 ---
 
-<figure class="shot">
-  <a class="shot-open" href={light} data-shot data-alt={alt} data-caption={caption ?? alt} data-light={light} data-dark={dark} data-light-mobile={lightMobile} data-dark-mobile={darkMobile}>
-    <picture>
-      <source srcset={darkMobile} media={`${mobile} and (prefers-color-scheme: dark)`} type="image/webp" width="780" height="1688" />
-      <source srcset={lightMobile} media={mobile} type="image/webp" width="780" height="1688" />
-      <source srcset={dark} media="(prefers-color-scheme: dark)" type="image/webp" />
-      <img
-        src={light}
-        alt={alt}
-        width="1440"
-        height="900"
-        loading={priority ? 'eager' : 'lazy'}
-        decoding="async"
-        fetchpriority={priority ? 'high' : 'auto'}
-      />
-    </picture>
-  </a>
+<figure class="shot" data-shot-group={name}>
+  <div class="shot-pair">
+    <a
+      class="shot-open shot-open-desktop"
+      href={light}
+      data-shot
+      data-variant="desktop"
+      data-alt={desktopAlt}
+      data-caption={caption ?? alt}
+      data-light={light}
+      data-dark={dark}
+      data-light-mobile={lightMobile}
+      data-dark-mobile={darkMobile}
+      aria-label={openDesktop}
+    >
+      <span class="shot-device">{t(locale, 'shot.desktop')}</span>
+      <picture>
+        <source srcset={dark} media="(prefers-color-scheme: dark)" type="image/webp" />
+        <img
+          src={light}
+          alt={desktopAlt}
+          width="1440"
+          height="900"
+          loading={loading}
+          decoding="async"
+          fetchpriority={fetchpriority}
+        />
+      </picture>
+    </a>
+    <a
+      class="shot-open shot-open-mobile"
+      href={lightMobile}
+      data-shot
+      data-variant="mobile"
+      data-alt={mobileAlt}
+      data-caption={caption ?? alt}
+      data-light={light}
+      data-dark={dark}
+      data-light-mobile={lightMobile}
+      data-dark-mobile={darkMobile}
+      aria-label={openMobile}
+    >
+      <span class="shot-device">{t(locale, 'shot.mobile')}</span>
+      <picture>
+        <source srcset={darkMobile} media="(prefers-color-scheme: dark)" type="image/webp" />
+        <img
+          src={lightMobile}
+          alt={mobileAlt}
+          width="780"
+          height="1688"
+          loading={loading}
+          decoding="async"
+          fetchpriority={fetchpriority}
+        />
+      </picture>
+    </a>
+  </div>
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
