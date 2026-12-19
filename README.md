@@ -25,7 +25,7 @@ L’adresse canonique est `https://elidune.fr` (`site` dans `astro.config.ts`). 
 
 ## Langues
 
-Pas de redirection forcée. `/` affiche l’accueil français et signale la version anglaise. Le sélecteur de langue est un lien.
+Pas de redirection forcée. `/` affiche l’accueil français. Le sélecteur de langue est un lien.
 
 | | Publié | Fichiers |
 |---|---|---|

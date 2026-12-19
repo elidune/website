@@ -31,16 +31,6 @@ const { locale, mirror = false } = Astro.props;
   canonicalPath={mirror ? pathFor('fr', 'home') : undefined}
   mirror={mirror}
 >
-  {
-    mirror && (
-      <div class="wrap" style="padding-top:1.25rem">
-        <p class="banner">
-          {t('fr', 'root.hint')}{' '}
-          <a href={pathFor('en', 'home')} hreflang="en" lang="en">{t('fr', 'root.hintLink')}</a>
-        </p>
-      </div>
-    )
-  }
   <div class="hero">
     <div class="wrap">
       <div class="intro">

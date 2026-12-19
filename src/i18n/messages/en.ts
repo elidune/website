@@ -38,8 +38,6 @@ export const en: Record<keyof typeof fr, string> = {
   'meta.legal.description': 'Publisher, AGPL-3.0 licence, no cookies or trackers, and contact details for the Elidune presentation site.',
   'meta.notFound.title': 'Page not found',
   'meta.notFound.description': 'This address does not match a page on the Elidune site.',
-  'root.hint': 'An English version is available. French is the default, with no redirect.',
-  'root.hintLink': 'Continue in English',
   'home.pill': 'Free software · AGPL-3.0',
   'home.h1.before': 'Library software',
   'home.h1.em': 'built with',

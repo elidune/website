@@ -36,8 +36,6 @@ export const fr = {
   'meta.legal.description': 'Éditeur, licence AGPL-3.0, absence de cookies et de traceurs, et contact du site de présentation Elidune.',
   'meta.notFound.title': 'Page introuvable',
   'meta.notFound.description': 'Cette adresse ne correspond à aucune page du site Elidune.',
-  'root.hint': 'Version anglaise disponible. Le français est proposé par défaut, sans redirection.',
-  'root.hintLink': 'Continue in English',
   'home.pill': 'Logiciel libre · AGPL-3.0',
   'home.h1.before': 'Un logiciel de bibliothèque',
   'home.h1.em': 'développé avec',
