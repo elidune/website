@@ -16,7 +16,7 @@ Quatre onglets : prêt, retour, retards, réclamations.
 
 ## Comptoir sur tablette
 
-En dessous de 1024 pixels de large, le texte de base passe de 16 à 14 pixels. En dessous de 1024 pixels de large ou de 768 pixels de haut, le menu latéral se replie. En dessous de 768 pixels, la liste des prêts en cours s’affiche en cartes plutôt qu’en tableau. Les champs de code-barres acceptent une douchette et, sur l’appareil, la caméra.
+En dessous de 1024 pixels de large, le texte de base passe de 16 à 14 pixels. En dessous de 1024 pixels de large ou de 768 pixels de haut, le menu latéral se replie. En dessous de 768 pixels, la liste des prêts en cours s’affiche en cartes plutôt qu’en tableau. Les champs de code-barres acceptent une douchette et, sur l’appareil, la caméra. Le même guichet se consulte aussi sur un téléphone.
 
 ## Prêter
 

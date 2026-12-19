@@ -16,7 +16,7 @@ Four tabs: loan, return, overdue, claims.
 
 ## The desk on a tablet
 
-Below 1024 pixels wide, the base text size goes from 16 to 14 pixels. Below 1024 pixels wide or 768 pixels tall, the side menu folds. Below 768 pixels, the list of current loans shows as cards rather than a table. Barcode fields accept a scanner and, on the device, the camera.
+Below 1024 pixels wide, the base text size goes from 16 to 14 pixels. Below 1024 pixels wide or 768 pixels tall, the side menu folds. Below 768 pixels, the list of current loans shows as cards rather than a table. Barcode fields accept a scanner and, on the device, the camera. The same desk is also usable on a phone.
 
 ## Check out
 

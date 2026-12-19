@@ -40,8 +40,10 @@ function figure(locale: 'fr' | 'en', name: string, alt: string, caption: string)
   const dark = `/screens/${locale}/dark/${name}.webp`;
   const lightMobile = `/screens/${locale}/light/${name}-mobile.webp`;
   const darkMobile = `/screens/${locale}/dark/${name}-mobile.webp`;
-  return `<figure class="shot">
-<a class="shot-open" href="${light}" data-shot data-alt="${safeAlt}" data-caption="${safeCaption}" data-light="${light}" data-dark="${dark}" data-light-mobile="${lightMobile}" data-dark-mobile="${darkMobile}">
+  const desktopAlt = escapeAttr(`${text(alt)} ${locale === 'fr' ? 'Vue bureau.' : 'Desktop view.'}`);
+  const mobileAlt = escapeAttr(`${text(alt)} ${locale === 'fr' ? 'Vue mobile.' : 'Mobile view.'}`);
+  return `<figure class="shot" data-shot-group="${name}">
+<a class="shot-open" href="${light}" data-shot data-alt="${safeAlt}" data-alt-desktop="${desktopAlt}" data-alt-mobile="${mobileAlt}" data-caption="${safeCaption}" data-light="${light}" data-dark="${dark}" data-light-mobile="${lightMobile}" data-dark-mobile="${darkMobile}">
 <picture>
 <source srcset="${darkMobile}" media="(max-width: 600px) and (prefers-color-scheme: dark)" type="image/webp" width="780" height="1688" />
 <source srcset="${lightMobile}" media="(max-width: 600px)" type="image/webp" width="780" height="1688" />

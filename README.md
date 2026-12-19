@@ -25,7 +25,7 @@ L’adresse canonique est `https://elidune.fr` (`site` dans `astro.config.ts`). 
 
 ## Langues
 
-Pas de redirection forcée. `/` affiche l’accueil français et signale la version anglaise. Le sélecteur de langue est un lien.
+Pas de redirection forcée. `/` affiche l’accueil français. Le sélecteur de langue est un lien.
 
 | | Publié | Fichiers |
 |---|---|---|
@@ -59,7 +59,7 @@ Le contenu décrit le dépôt [elidune/elidune](https://github.com/elidune/elidu
 
 ### Captures d’écran
 
-Captures réelles, français et anglais, thème clair et sombre, bureau et mobile :
+Captures réelles, français et anglais, thème clair et sombre, bureau et mobile. L’accueil superpose la vue mobile du guichet sur la capture bureau ; les autres écrans restent adaptatifs :
 
 ```text
 public/screens/{fr,en}/{light,dark}/{desk,record,catalogue,holds,settings,opac-loans,deposits,acquisitions,weeding,inventory,patrons,transits}.webp

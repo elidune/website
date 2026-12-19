@@ -5,6 +5,7 @@ import DocsCards from '../components/DocsCards.astro';
 import FeatureGrid from '../components/FeatureGrid.astro';
 import FeatureTour from '../components/FeatureTour.astro';
 import InstallBlock from '../components/InstallBlock.astro';
+import MobileBlock from '../components/MobileBlock.astro';
 import Screenshot from '../components/Screenshot.astro';
 import WhyBlock from '../components/WhyBlock.astro';
 import type { Locale } from '../i18n/locales';
@@ -30,16 +31,6 @@ const { locale, mirror = false } = Astro.props;
   canonicalPath={mirror ? pathFor('fr', 'home') : undefined}
   mirror={mirror}
 >
-  {
-    mirror && (
-      <div class="wrap" style="padding-top:1.25rem">
-        <p class="banner">
-          {t('fr', 'root.hint')}{' '}
-          <a href={pathFor('en', 'home')} hreflang="en" lang="en">{t('fr', 'root.hintLink')}</a>
-        </p>
-      </div>
-    )
-  }
   <div class="hero">
     <div class="wrap">
       <div class="intro">
@@ -57,6 +48,7 @@ const { locale, mirror = false } = Astro.props;
           <span>{t(locale, 'home.fact1')}</span>
           <span>{t(locale, 'home.fact2')}</span>
           <span>{t(locale, 'home.fact3')}</span>
+          <span>{t(locale, 'home.fact4')}</span>
         </p>
       </div>
       <div class="hero-shot">
@@ -66,11 +58,13 @@ const { locale, mirror = false } = Astro.props;
           alt={t(locale, 'shot.desk.alt')}
           caption={t(locale, 'shot.desk.caption')}
           priority={true}
+          layout="hero"
         />
       </div>
     </div>
   </div>
   <WhyBlock locale={locale} />
+  <MobileBlock locale={locale} />
   <section id="fonctions">
     <div class="wrap">
       <p class="kicker">{t(locale, 'features.kicker')}</p>
